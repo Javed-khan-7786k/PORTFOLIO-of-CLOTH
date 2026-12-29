@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import {
   ShoppingBag,
@@ -13,8 +13,6 @@ import {
 } from "lucide-react";
 
 import HeroSection from "./components/HeroSection";
-import ShowroomBundles from "./components/ShowroomBundles";
-import MapContactSection from "./components/MapContactSection";
 import { RevealUp } from "./components/MotionPrimitives";
 import {
   ArchedCollectionsSection,
@@ -24,6 +22,9 @@ import {
   StoreReelsCoverflow,
   SignatureArchCarousel,
 } from "./components/EditorialShowcaseSections";
+
+const ShowroomBundles = lazy(() => import("./components/ShowroomBundles"));
+const MapContactSection = lazy(() => import("./components/MapContactSection"));
 import {
   COLLECTIONS,
   SIZE_TABLES,
@@ -316,12 +317,14 @@ export default function App() {
         />
 
         {/* 03 · TRY THE LOOK (5-Model 3D Depth Stage + Itemized Bundle Panel) */}
-        <ShowroomBundles
-          onAddBundle={(b) => {
-            addToBag(b, b.size);
-            setBagOpen(true);
-          }}
-        />
+        <Suspense fallback={<div className="h-[520px] bg-[#EFEAE0]" />}>
+          <ShowroomBundles
+            onAddBundle={(b) => {
+              addToBag(b, b.size);
+              setBagOpen(true);
+            }}
+          />
+        </Suspense>
 
         {/* 04 · PICK A STYLE (Fanned Editorial Collector Cards — Non-Neon Suiting Colors) */}
         <PickAStyleDeck
@@ -395,6 +398,8 @@ export default function App() {
                   <img
                     src={item.image}
                     alt={item.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#121923]/95 via-[#121923]/35 to-transparent" />
@@ -738,7 +743,9 @@ export default function App() {
         </section>
 
         {/* 13 · STORE MAP & DIRECT CONTACT SECTION */}
-        <MapContactSection />
+        <Suspense fallback={<div className="h-[460px] bg-[#F8F6F1]" />}>
+          <MapContactSection />
+        </Suspense>
       </main>
 
       {/* Bold Architectural Brand Strip + Footer (Reference Style in Burgundy & Midnight Navy) */}

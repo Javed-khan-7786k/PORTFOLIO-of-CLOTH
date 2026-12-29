@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { lazy, Suspense, useRef } from "react";
 import {
   motion,
   useReducedMotion,
@@ -7,7 +7,8 @@ import {
   useTransform,
 } from "framer-motion";
 import { ArrowRight, ArrowDown, ExternalLink, Sparkles } from "lucide-react";
-import HeroThreeCanvas from "./HeroThreeCanvas";
+
+const HeroThreeCanvas = lazy(() => import("./HeroThreeCanvas"));
 
 /**
  * Responsive Editorial Hero Section:
@@ -48,13 +49,17 @@ export default function HeroSection() {
       <img
         src="/assets/real-store-chasens.jpg"
         alt="Gaowala Mens Flagship Interior"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-[#0D131C] via-[#0D131C]/82 to-[#0D131C]/45" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#0D131C] via-transparent to-[#0D131C]/65" />
 
-      {/* Subtle Ambient Three.js Gold Dust Particles */}
-      <HeroThreeCanvas />
+      {/* Subtle Ambient Three.js Gold Dust Particles (Deferred) */}
+      <Suspense fallback={null}>
+        <HeroThreeCanvas />
+      </Suspense>
 
       {/* Middle-Outward Split Open Shutter Curtains */}
       {!prefersReduced && (
@@ -66,8 +71,8 @@ export default function HeroSection() {
             initial={{ x: "0%" }}
             animate={{ x: "-105%" }}
             transition={{
-              duration: 0.72,
-              delay: 0.45,
+              duration: 0.52,
+              delay: 0.22,
               ease: [0.76, 0, 0.24, 1],
             }}
             className="w-1/2 h-full bg-[#0D131C] border-r border-[#B38844]/60 flex items-center justify-end pr-4 shadow-[16px_0_48px_rgba(0,0,0,0.7)]"
@@ -81,8 +86,8 @@ export default function HeroSection() {
             initial={{ x: "0%" }}
             animate={{ x: "105%" }}
             transition={{
-              duration: 0.72,
-              delay: 0.45,
+              duration: 0.52,
+              delay: 0.22,
               ease: [0.76, 0, 0.24, 1],
             }}
             className="w-1/2 h-full bg-[#0D131C] border-l border-[#B38844]/60 flex items-center justify-start pl-4 shadow-[-16px_0_48px_rgba(0,0,0,0.7)]"
@@ -101,9 +106,9 @@ export default function HeroSection() {
       <div className="relative z-10 mx-auto w-[min(1320px,100%-2rem)] lg:w-[min(1320px,100%-4rem)] grid grid-cols-1 lg:grid-cols-12 gap-0 lg:gap-12 items-center my-auto py-2 lg:py-0">
         {/* 01 · Owner HD Cutout (TOP on Small Screens with Sticky Scroll Layer, RIGHT on Desktop) */}
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, x: -46, scale: 0.96 }}
+          initial={prefersReduced ? false : { opacity: 0, x: -40, scale: 0.96 }}
           animate={{ opacity: 1, x: 0, scale: 1 }}
-          transition={{ duration: 0.68, delay: 0.98, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.52, delay: 0.58, ease: [0.22, 1, 0.36, 1] }}
           className="order-1 lg:order-2 lg:col-span-5 sticky top-20 lg:static z-0 lg:z-10 flex justify-center lg:justify-end"
         >
           <motion.div
@@ -128,8 +133,10 @@ export default function HeroSection() {
             {/* Background-Removed HD Owner Cutout */}
             <div className="relative z-10 h-[min(42vh,320px)] sm:h-[min(46vh,380px)] lg:h-[min(54vh,430px)] xl:h-[min(58vh,490px)] w-full flex items-end justify-center overflow-visible">
               <img
-                src="/assets/owner-hero-cutout.png?v=6"
+                src="/assets/owner-hero-cutout.webp?v=7"
                 alt="Ankit Jaiswal — Founder & Owner, Gaowala Mens"
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-full object-contain object-bottom drop-shadow-[0_24px_48px_rgba(0,0,0,0.65)] transition-transform duration-700 group-hover:scale-[1.03]"
               />
             </div>
@@ -163,9 +170,9 @@ export default function HeroSection() {
 
         {/* 02 · Editorial Headline & Actions (Seamless Ink-Fade Overlap on Mobile Scroll, LEFT on Desktop) */}
         <motion.div
-          initial={prefersReduced ? false : { opacity: 0, x: 46 }}
+          initial={prefersReduced ? false : { opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.62, delay: 0.74, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.48, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
           className="order-2 lg:order-1 lg:col-span-7 relative z-20 -mt-20 sm:-mt-24 lg:mt-0 bg-gradient-to-t from-[#0D131C] from-65% via-[#0D131C]/92 via-85% to-transparent lg:bg-none pt-16 pb-4 px-1 sm:px-2 lg:p-0"
         >
           {/* Compact Mobile Owner Identity Pill inside Overlapping Drawer */}
