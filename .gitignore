@@ -1,0 +1,21 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+
+# Local reference screenshots & unused assets
+/image.png
+/image copy.png
+/image copy 2.png
+/screencapture-*.png
+/public/assets/coat-20114653.jpg
